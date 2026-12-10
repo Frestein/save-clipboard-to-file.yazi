@@ -1,0 +1,126 @@
+#+title: save-clipboard-to-file.yazi
+#+startup: shrink
+
+Yazi plugin to save clipboard content to a file and copy file content back to the clipboard.
+
+* Preview
+
+- Relative file name:
+
+  [[https://github.com/user-attachments/assets/ea49a15f-63e6-47d0-af3d-d534d892e57e][image]]
+
+- Overwrite confirm dialog:
+
+  [[https://github.com/user-attachments/assets/a953b8f6-a7ff-4f2a-b549-3387e120ee86][image]]
+
+- Relative path:
+
+  [[https://github.com/user-attachments/assets/56e981eb-cf33-4485-9521-19dc7853a264][image]]
+
+* Features
+
+- Save clipboard content to a file, including binary data such as images.
+- Detect the clipboard MIME type and suggest a matching file extension.
+- Choose the MIME type interactively when the clipboard offers several formats.
+- Copy the hovered or selected file's content to the clipboard with its MIME type.
+- Ask before overwriting an existing file.
+- Create parent directories for relative paths.
+- Reveal the created file in yazi unless =--no-hover= is passed.
+
+* Requirements
+
+- [[https://github.com/sxyazi/yazi][yazi]] >= 26.9.1
+- Optional: [[https://github.com/bugaevc/wl-clipboard][wl-clipboard]] for MIME-aware clipboard operations.
+  Without =wl-paste=/=wl-copy=, the plugin falls back to =ya.clipboard()=.
+
+* Installation
+
+#+begin_src sh
+ya pkg add Frestein/save-clipboard-to-file
+#+end_src
+
+* Usage
+
+** Key bindings
+
+Add these to your =keymap.toml=:
+
+#+begin_src toml
+[mgr]
+  prepend_keymap = [
+    { on = [ "p", "c" ], run = "plugin save-clipboard-to-file", desc = "Save clipboard to file" },
+    { on = [ "p", "C" ], run = "plugin save-clipboard-to-file -- --select-mime", desc = "Save clipboard to file (choose MIME)" },
+    { on = [ "y", "c" ], run = "plugin save-clipboard-to-file copy-file-content", desc = "Copy file content to clipboard" },
+    #{ on = [ "p", "c" ], run = "plugin save-clipboard-to-file -- --no-hover", desc = "Save clipboard to file without revealing" },
+  ]
+#+end_src
+
+** Commands
+
+| Command                        | Action                                                                |
+|--------------------------------+-----------------------------------------------------------------------|
+| =save= (default)                 | Save clipboard content to a file.                                     |
+| =copy-file-content= (alias =copy=) | Copy the hovered file, or the single selected file, to the clipboard. |
+
+=copy-file-content= uses the hovered file when nothing is selected. If multiple files are selected, it asks you to narrow the selection to one file.
+
+** Configuration
+
+This setup is the default configuration. You don't need to call =setup()= if you don't want to change it.
+Any options not specified will use the default value.
+
+Add this to your =init.lua=:
+
+#+begin_src lua
+require("save-clipboard-to-file"):setup({
+  -- Position of input file name or path dialog
+  input_position = { "center", w = 70 },
+  -- Position of overwrite confirm dialog
+  overwrite_confirm_position = { "center", w = 70, h = 10 },
+  -- Hide notifications
+  hide_notify = false,
+  -- Always ask which MIME type to use
+  select_mime = false,
+  -- Preferred MIME types, most specific first
+  mime_priority = {
+    "image/avif",
+    "image/gif",
+    "image/heic",
+    "image/heif",
+    "image/webp",
+    "image/svg+xml",
+    "image/png",
+    "image/jpeg",
+    "image/bmp",
+    "image/tiff",
+    "application/pdf",
+    "text/plain",
+    "text/html",
+  },
+})
+#+end_src
+
+* Notes
+
+- MIME-aware saving uses =wl-paste --list-types= and =wl-paste --type=. If =wl-paste= is unavailable or fails, the plugin falls back to =ya.clipboard()=.
+- =copy-file-content= uses =wl-copy --type= when available, so the clipboard keeps the file's MIME type. Otherwise it falls back to =ya.clipboard()=.
+- For text files, =copy-file-content= appends =charset=utf-8= to the MIME type.
+
+* Development
+
+Run the test suite with Lua 5.4:
+
+#+begin_src sh
+tests/run.sh
+#+end_src
+
+Set =LUA= to use a different Lua binary.
+
+* Credits
+
+This project is a fork of [[https://github.com/boydaihungst/save-clipboard-to-file.yazi][boydaihungst/save-clipboard-to-file.yazi]], which is archived.
+
+* License
+
+This project is licensed under the GNU General Public License v3.0 or later.
+The original MIT license and copyright notices are preserved in [[file:LICENSE-MIT][LICENSE-MIT]].
