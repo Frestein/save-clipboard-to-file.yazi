@@ -1,5 +1,5 @@
-#+title: save-clipboard-to-file.yazi
-#+startup: shrink
+#+title: 📋 save-clipboard-to-file.yazi
+#+startup: shrink inlineimages
 
 Yazi plugin to save clipboard content to a file and copy file content back to the clipboard.
 
@@ -7,15 +7,15 @@ Yazi plugin to save clipboard content to a file and copy file content back to th
 
 - Relative file name:
 
-  [[https://github.com/user-attachments/assets/ea49a15f-63e6-47d0-af3d-d534d892e57e][image]]
+  [[file:assets/preview-relative-name.png]]
 
 - Overwrite confirm dialog:
 
-  [[https://github.com/user-attachments/assets/a953b8f6-a7ff-4f2a-b549-3387e120ee86][image]]
+  [[file:assets/preview-overwrite.png]]
 
 - Relative path:
 
-  [[https://github.com/user-attachments/assets/56e981eb-cf33-4485-9521-19dc7853a264][image]]
+  [[file:assets/preview-relative-path.png]]
 
 * Features
 
